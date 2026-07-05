@@ -1,0 +1,128 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:smartkrishi_dev;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MYSQL
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        dialect: org.hibernate.dialect.H2Dialect
+    database-platform: org.hibernate.dialect.H2Dialect
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+  flyway:
+    enabled: false
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: test@example.com
+    password: test
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  cache:
+    type: simple
+    cache-names: products,categories,sellers
+
+  security:
+    jwt:
+      secret: ${JWT_SECRET:93adb6b6c8ef0c6e58ab4b8882670608c33abc8a57c36194f483e75f25055e22ad6dc1a76d780832584461d5cb356db9b389c39ee2de67e096a31b448b61df3ddc904e93b4a25df27590e3e121f198764aa38e4f61d3f645b940fe4f34cab29df7b10784b1cfdff2d84ab3b675c612416f8f1f15bc3111e014d385a36948af57f3b7ae78343c7fbcae4657230220e971c43902423840268d536c43525d23c4f3af457fd6a4dfcca33caef5bb98b2b80d199bed5e57d5ee016aa13b7f051d1a255a4eff5bfc367819ad67aee54f2eb9f12e61ed66e1cb9baaabbfffd3da88b05feed06248cddf05693b4ae59e44b9604e738682b022b676ac30e58369d1b0c445ce00d8155ca19db1aabfefc033372f1efb587e6aa6ba01c4a93f4fc9c049dbcf4907fbd5605d3a4e4d171bad4af121a6570427907cef96173dcf3ff4664998fd781aa7e542b552a638a29aa4439a1bd6f56a13e5494fad2a2701b449abe64d209a1218574999b05451dcdae9b6938b1b69792208bbfb8f910b1ee5b7c1890319b6d59e83bc9e843480d8300df0cc5137c2422d7554561dcfde2b9fa3c6c4110d2e747e503c8b66ff124dece3b580d6faf7223f7491d7b9ecadfa782e35e43de0807fc7279b89cdf351739d39aec01ede63d438f6a0503d46e4ee5d5885bdd486bc0ed394f3c1d2aa}
+      expiration: 86400000
+      refresh-expiration: 604800000
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on-param
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+jwt:
+  secret: ${JWT_SECRET:93adb6b6c8ef0c6e58ab4b8882670608c33abc8a57c36194f483e75f25055e22ad6dc1a76d780832584461d5cb356db9b389c39ee2de67e096a31b448b61df3ddc904e93b4a25df27590e3e121f198764aa38e4f61d3f645b940fe4f34cab29df7b10784b1cfdff2d84ab3b675c612416f8f1f15bc3111e014d385a36948af57f3b7ae78343c7fbcae4657230220e971c43902423840268d536c43525d23c4f3af457fd6a4dfcca33caef5bb98b2b80d199bed5e57d5ee016aa13b7f051d1a255a4eff5bfc367819ad67aee54f2eb9f12e61ed66e1cb9baaabbfffd3da88b05feed06248cddf05693b4ae59e44b9604e738682b022b676ac30e58369d1b0c445ce00d8155ca19db1aabfefc033372f1efb587e6aa6ba01c4a93f4fc9c049dbcf4907fbd5605d3a4e4d171bad4af121a6570427907cef96173dcf3ff4664998fd781aa7e542b552a638a29aa4439a1bd6f56a13e5494fad2a2701b449abe64d209a1218574999b05451dcdae9b6938b1b69792208bbfb8f910b1ee5b7c1890319b6d59e83bc9e843480d8300df0cc5137c2422d7554561dcfde2b9fa3c6c4110d2e747e503c8b66ff124dece3b580d6faf7223f7491d7b9ecadfa782e35e43de0807fc7279b89cdf351739d39aec01ede63d438f6a0503d46e4ee5d5885bdd486bc0ed394f3c1d2aa}
+  expiration: 86400000
+  refresh-expiration: 604800000
+
+cloudinary:
+  cloud-name: demo-cloud
+  api-key: demo-key
+  api-secret: demo-secret
+  upload-preset: smartkrishi
+
+razorpay:
+  key-id: demo-key-id
+  key-secret: demo-key-secret
+  webhook-secret: demo-webhook-secret
+
+openweather:
+  api-key: demo-api-key
+  base-url: https://api.openweathermap.org/data/2.5
+
+cors:
+  allowed-origins: http://localhost:3000,http://localhost:5173,http://localhost:5174,http://localhost:4200,http://127.0.0.1:5173,http://127.0.0.1:5174,http://127.0.0.1:3000,http://127.0.0.1:4200
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS,PATCH
+  allowed-headers: "*"
+  allow-credentials: true
+  max-age: 3600
+
+app:
+  name: Smart Krishi
+  version: 1.0.0
+  base-url: http://localhost:8080
+  frontend-url: http://localhost:5173
+  admin-email: admin@smartkrishi.com
+  support-email: smartkrishi2026@gmail.com
+
+pagination:
+  default-page-size: 20
+  max-page-size: 100
+
+file-upload:
+  max-size: 10485760
+  allowed-extensions: jpg,jpeg,png,gif,pdf,doc,docx
+
+logging:
+  level:
+    root: INFO
+    com.smartkrishi: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: DEBUG
+    org.hibernate: INFO
+    org.hibernate.SQL: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
